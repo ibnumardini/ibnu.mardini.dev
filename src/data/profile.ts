@@ -155,7 +155,7 @@ export const profile = {
 	] satisfies SkillGroup[],
 	experience: [
 		{
-			company: 'PT Digital Solusindo International (PT DSI)',
+			company: 'DSI SISTEM (PT DSI)',
 			companyUrl: 'http://digitalsolusindo.id',
 			role: 'Back-end Developer',
 			dates: 'Nov 2026 - Present',
