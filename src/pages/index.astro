@@ -57,7 +57,7 @@ const pinnedProjects = profile.projects.filter((project) => project.pinned);
 		</div>
 		<p
 			id="local-status"
-			class="mb-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-slate-600 sm:mb-3 dark:text-slate-400"
+			class="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-slate-600 sm:mb-5 dark:text-slate-400"
 		>
 			<span data-dot aria-hidden="true" class="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
 			<span data-time>WIB</span>
@@ -83,7 +83,7 @@ const pinnedProjects = profile.projects.filter((project) => project.pinned);
 				document.getElementById('greeting').textContent = g[Math.floor(Math.random() * g.length)];
 			})();
 		</script>
-		<p class="mt-3 text-sm leading-relaxed text-pretty text-slate-700 sm:mt-4 sm:text-base dark:text-slate-300">
+		<p class="mt-5 text-sm leading-relaxed text-pretty text-slate-700 sm:mt-6 sm:text-base dark:text-slate-300">
 			I'm <strong class="font-heading font-semibold text-slate-900 dark:text-slate-100">{profile.name}</strong> (aka.
 			<span class="font-hand mr-0.5 text-[1.35em] leading-none font-semibold text-slate-900 dark:text-slate-100"
 				>{profile.username}</span
@@ -94,18 +94,18 @@ const pinnedProjects = profile.projects.filter((project) => project.pinned);
 			/>.<br class="hidden sm:inline" />
 			I spend my days on APIs and my nights wondering why they broke.
 		</p>
-		<div class="mt-5 flex flex-col items-start gap-4 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
-			<div class="flex flex-wrap gap-2.5 sm:gap-3">
+		<div class="mt-7 flex flex-col items-start gap-5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-4">
+			<div class="flex flex-wrap gap-3">
 				<a
 					href="/about"
-					class="inline-flex min-h-11 items-center gap-2 rounded-md bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 sm:min-h-0 sm:py-2 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+					class="inline-flex min-h-11 items-center gap-2 rounded-md bg-slate-900 px-4.5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 sm:min-h-0 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
 				>
 					About & experience
 					<Icon name="tabler:arrow-right" size={18} />
 				</a>
 				<a
 					href={profile.cvUrl}
-					class="inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-300 bg-white/70 px-4 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100 sm:min-h-0 sm:py-2 dark:border-slate-600 dark:bg-slate-950/60 dark:text-white dark:hover:bg-slate-800"
+					class="inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-300 bg-white/70 px-4.5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100 sm:min-h-0 dark:border-slate-600 dark:bg-slate-950/60 dark:text-white dark:hover:bg-slate-800"
 				>
 					<Icon name="tabler:download" size={18} />
 					Download CV
