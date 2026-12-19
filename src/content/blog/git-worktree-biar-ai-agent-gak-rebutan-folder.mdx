@@ -1,0 +1,114 @@
+---
+title: 'Git Worktree, Biar AI Agent Kamu Gak Rebutan Folder'
+date: 2026-12-19
+description: 'Pernah jalanin dua AI agent di repo yang sama, terus yang satu ganti branch pas yang lain lagi ngedit file?'
+language: 'id'
+cover: ./images/git-worktree-cover.jpg
+---
+
+import { Image } from 'astro:assets';
+import cover from './images/git-worktree-cover.jpg';
+import diagram from './images/git-worktree-diagram.jpg';
+
+<Image
+	src={cover}
+	alt="Kertas bertuliskan Satu Repo Banyak Agent dengan stiker feat/login, fix/keranjang, dan git worktree"
+	class="rounded-lg shadow-sm"
+/>
+
+Pernah jalanin dua AI agent di repo yang sama, terus yang satu ganti branch pas yang lain lagi ngedit file?
+
+Hal itu wajar. Satu folder repo cuma bisa checkout satu branch dalam satu waktu. Begitu agent A pindah branch, isi folder yang lagi dibaca agent B ikut berubah. Belum lagi kalau dua-duanya ngedit file yang sama, atau agent A gak sengaja nge-commit kerjaan agent B yang belum beres.
+
+Solusinya udah ada di Git dari dulu: `git worktree`. Satu repo bisa punya beberapa folder kerja, dan tiap folder pegang branch-nya sendiri. Jadi satu agent dapat satu folder, gak perlu rebutan 😅.
+
+## Bedanya Sama Clone Ulang
+
+Clone ulang juga bisa, tapi tiap clone punya riwayat Git sendiri, jadi commit-nya harus di-push dan di-fetch dulu biar kelihatan di folder lain.
+
+Worktree berbagi satu `.git` yang sama. Commit yang dibuat agent di folder sebelah langsung bisa kamu lihat, diff, atau merge dari folder utama.
+
+<Image
+	src={diagram}
+	alt="Satu repository .git terhubung ke tiga folder kerja, masing-masing dengan branch dan agent sendiri"
+	class="rounded-lg shadow-sm"
+/>
+
+Oh ya, gak ada file yang namanya `.gitworktree`. Yang ada itu perintah `git worktree`, dan di dalam folder worktree kamu bakal nemu `.git` yang bentuknya file biasa, bukan folder. Isinya cuma penunjuk ke repo utama.
+
+## Cara Pakainya
+
+### 1. Bikin Worktree per Tugas
+
+Misalnya repo kamu ada di folder `toko`, dan ada dua tugas yang mau dikerjain bareng:
+
+```bash
+git worktree add ../toko-login -b feat/login
+git worktree add ../toko-bug -b fix/keranjang
+```
+
+Cek hasilnya:
+
+```bash
+git worktree list
+```
+
+```text
+/projects/toko        593bc1e [main]
+/projects/toko-bug    593bc1e [fix/keranjang]
+/projects/toko-login  593bc1e [feat/login]
+```
+
+### 2. Jalanin Agent di Masing-Masing Folder
+
+Buka dua terminal, satu buat tiap folder. Contoh ini pakai Claude Code, tapi agent CLI lain juga sama aja:
+
+```bash
+# Terminal 1
+cd ../toko-login && claude
+
+# Terminal 2
+cd ../toko-bug && claude
+```
+
+Git juga bakal nolak kalau ada agent yang coba pindah ke branch yang lagi dipakai worktree lain:
+
+```text
+fatal: 'fix/keranjang' is already used by worktree at '/projects/toko-bug'
+```
+
+### 3. Merge, Terus Beresin
+
+Kalau kerjaan agent udah di-commit dan kamu review, balik ke folder utama:
+
+```bash
+git merge feat/login
+git worktree remove ../toko-login
+git branch -d feat/login
+```
+
+Kalau folder worktree-nya telanjur kamu hapus manual, jalanin `git worktree prune` buat bersihin catatannya.
+
+## Kalau Pakai Claude Code
+
+Claude Code punya flag bawaan, jadi kamu gak perlu bikin worktree-nya manual:
+
+```bash
+claude --worktree login
+```
+
+Worktree-nya dibuat di `.claude/worktrees/login` dengan branch `worktree-login`. Tambahin `.claude/worktrees/` ke `.gitignore` biar gak muncul sebagai untracked file. Atau kalau cuma kamu yang pakai, masukin aja ke [Git Exclude](/blog/git-exclude-saudara-kembarnya-gitignore).
+
+## Yang Perlu Diperhatiin
+
+- File yang di-ignore gak ikut kebawa. Worktree baru gak punya `.env` dan `node_modules`, jadi kamu perlu copy `.env` dan install dependency lagi. Di Claude Code, file seperti `.env` bisa di-copy otomatis kalau kamu daftarin di `.worktreeinclude`.
+- File yang di-ignore juga ikut kehapus. `git worktree remove` bakal nolak kalau ada perubahan yang belum di-commit, tapi `.env` yang di-ignore langsung hilang tanpa peringatan.
+- Yang terisolasi cuma file kerjanya. Port dan database lokal tetap dipakai bareng. Kalau dua agent sama-sama nyalain dev server di port 3000, tetap bentrok.
+- Conflict tetap bisa muncul pas merge. Worktree cuma misahin proses ngerjainnya, jadi sebaiknya bagi tugas yang gak nyentuh file yang sama.
+
+## Ringkasnya
+
+- `git worktree add <folder> -b <branch>`: bikin folder kerja baru buat satu agent.
+- `git worktree list`: lihat semua worktree yang aktif.
+- `git worktree remove <folder>`: hapus worktree yang udah selesai.
+- `git worktree prune`: bersihin catatan worktree yang foldernya udah gak ada.
