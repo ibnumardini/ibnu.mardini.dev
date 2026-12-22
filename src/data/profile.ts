@@ -457,5 +457,18 @@ export const profile = {
 			] satisfies Project['images'],
 			type: 'Chrome Extension',
 		},
+		{
+			title: "Fatkur's Writing",
+			description: 'A more personal blog and journal.',
+			tags: ['TypeScript', 'Astro', 'Tailwind CSS'],
+			repoUrl: 'https://github.com/ibnumardini/write.fatkur.id',
+			liveUrl: 'https://write.fatkur.id/',
+			images: [
+				{ src: 'write-fatkur-id/1.webp', caption: 'Home Page' },
+				{ src: 'write-fatkur-id/2.webp', caption: 'Home Page (Dark Mode)' },
+				{ src: 'write-fatkur-id/3.webp', caption: 'Article Page' },
+			] satisfies Project['images'],
+			type: 'Web App',
+		},
 	] satisfies Project[],
 };
